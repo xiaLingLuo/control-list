@@ -25,6 +25,10 @@ stop_server() {
     fi
     echo "[信息] 正在安全停止 [$SESSION_NAME]..."
     screen -S "$SESSION_NAME" -X stuff "stop$(printf '\r')"
+
+    while screen -list | grep -q "$SESSION_NAME"; do
+        sleep 2
+    done
 }
 
 attach_server() {
